@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //Factory
+        const createPlayer = function (name, lvl, path){
+            return{
+                name,
+                lvl,
+                path,
+                info:`Name: ${name} Level: ${lvl} Path: ${path}`
+            }
+        }
+        const player1 = createPlayer('Sam', 2, 'Paladin');
+        console.log(player1);
+        console.log(player1.info)
+
+        //Constructor
+        function Player(name, lvl, path){
+            this.name=name;
+            this.lvl=lvl;
+            this.path=path;
+
+            this.info = function(){
+                return `Name: ${this.name} Level: ${this.lvl} Path: ${this.path}`
+            }
+        }
+
+        const player2 = new Player('Jack', 15, 'Buccaneer');
+        console.log(player2);
+        console.log(player2.info())
+
+        // Class
+        class User{
+            constructor(name, lvl, path){
+                this.name=name;
+                this.lvl=lvl;
+                this.path=path;
+            }
+            info(){
+                return `Name: ${this.name} Level: ${this.lvl} Path: ${this.path}`;
+            }
+        }
+
+        const player3 = new User('Jaylin', 69, 'Sorcerer');
+        console.log(player3);
+        console.log(player3.info());
+
+        // Array
+        characterList = [];
+        characterList.push(player1);
+        characterList.push(player2);
+        characterList.push(player3);
+
+        console.log(characterList)
+
+        // Filter
+        const nameLong=characterList.filter(character => character.name.length > 3)
+        const lvlIntermediate=characterList.filter(character=>character.lvl >50)
+        const pathSorcerer=characterList.filter(character=>character.path==='Buccaneer');
+        console.log(nameLong);
+        console.log(lvlIntermediate);
+        console.log(pathSorcerer);
+
+        // Map
+        const lvlDoubled = characterList.map(character=>character.lvl *2);
+        const nowFamily = characterList.map(character=>character.name + ' Smith')
+        console.log(lvlDoubled);
+        console.log(nowFamily);
+
+        //ForEach
+        const nameList=characterList.forEach(character => console.log(character.name));
+
+        //Pop
+        const lastCharacter = characterList.pop();
+        console.log(lastCharacter);
+
+        //Shift
+        const firstCharacter = characterList.shift();
+        console.log(firstCharacter);
+
+        // Slice
+        const middleCharacter = characterList.slice(0,2)
+        console.log(middleCharacter)
+    </script>
+</body>
+</html>
